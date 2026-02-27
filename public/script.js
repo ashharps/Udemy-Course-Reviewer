@@ -327,6 +327,14 @@ function renderCourseCard(course, idx) {
       ${isWinner ? '<div class="winner-tag">🏆 Winner</div>' : ''}
 
       <div class="card-rank">${rankLabel} #${idx + 1}</div>
+
+      <div class="course-thumbnail">
+        ${course.image
+      ? `<img src="${escapeHtml(course.image)}" alt="${escapeHtml(course.title)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'thumbnail-skeleton\\'></div>'" />`
+      : '<div class="thumbnail-skeleton"></div>'
+    }
+      </div>
+
       <div class="card-header">
         <h3 class="course-title">${escapeHtml(course.title)}</h3>
         <p class="course-instructor">by ${escapeHtml(course.instructor)}</p>
