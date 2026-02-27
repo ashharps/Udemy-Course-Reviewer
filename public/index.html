@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary Meta Tags -->
+  <title>Udemy Course Review - Find the Best Course | Compare Udemy Courses</title>
+  <meta name="description"
+    content="Compare up to 3 Udemy courses side-by-side. Analyze ratings, student reviews, content depth, and pricing to find the best Udemy course for you. Free tool, no login required." />
+  <meta name="keywords"
+    content="udemy course comparison, compare udemy courses, best udemy course, udemy course review, udemy course reviewer, udemy ratings, udemy course analyzer, online course comparison, udemy course picker, which udemy course is best, udemy course rating checker, udemy course quality, udemy side by side comparison, udemy course score, udemy course evaluator, compare online courses, udemy best courses 2026, udemy course recommendation, is this udemy course worth it, udemy course vs course, udemy course check, udemy reviews comparison, udemy rating analysis, best udemy courses to buy, udemy course value, top udemy courses, udemy course finder, udemy course selector, free udemy course tool, udemy course decision helper, online learning comparison, e-learning course comparison, udemy discount, udemy coupon, udemy deals, best online course, course comparison tool, udemy student reviews, udemy instructor rating" />
+  <meta name="author" content="Udemy Course Reviewer" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://udemy-course-reviewer.onrender.com/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Udemy Course Review - Compare & Find the Best Course" />
+  <meta property="og:description"
+    content="Paste up to 3 Udemy course links and we'll analyze ratings, reviews, content depth & pricing to crown the best course. Free, fast, no login." />
+  <meta property="og:url" content="https://udemy-course-reviewer.onrender.com/" />
+  <meta property="og:site_name" content="Udemy Course Reviewer" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Udemy Course Review - Compare & Find the Best Course" />
+  <meta name="twitter:description"
+    content="Compare up to 3 Udemy courses side-by-side. Analyze ratings, reviews & content to pick the winner." />
+
+  <!-- Theme & Mobile -->
+  <meta name="theme-color" content="#a855f7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Udemy Reviewer" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Udemy Course Reviewer",
+    "url": "https://udemy-course-reviewer.onrender.com/",
+    "description": "Compare up to 3 Udemy courses side-by-side. Analyze ratings, student reviews, content depth, and pricing to find the best Udemy course.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+
+<body>
+
+  <!-- ───── HERO ───── -->
+  <header class="hero">
+    <div class="container">
+      <div class="badge">🎓 Free Comparison Tool</div>
+      <h1>Udemy Course<br /><span class="highlight">Reviewer</span></h1>
+      <p class="subtitle">
+        Can't decide which Udemy course to take? Paste up to 3 course links and we'll
+        analyze the details, compare ratings, reviews &amp; content, and crown a <strong>winner</strong>.
+        <br /><br />
+        <a href="/scoring.html"
+          style="color:var(--accent);font-size:0.95rem;font-weight:600;text-decoration:none;">Learn More About Our
+          Scoring Algorithm &rarr;</a>
+      </p>
+    </div>
+  </header>
+
+  <!-- ───── INPUT SECTION ───── -->
+  <main class="container">
+    <section class="input-section" id="inputSection">
+      <div class="input-card">
+        <h2>Paste your course links</h2>
+        <p class="input-hint">Minimum 2 courses required. Course 3 is optional.</p>
+
+        <div class="url-inputs">
+          <div class="input-group">
+            <label for="url1">
+              <span class="input-number">1</span> Course URL
+            </label>
+            <input type="url" id="url1" placeholder="https://www.udemy.com/course/..." autocomplete="off" />
+          </div>
+          <div class="input-group">
+            <label for="url2">
+              <span class="input-number">2</span> Course URL
+            </label>
+            <input type="url" id="url2" placeholder="https://www.udemy.com/course/..." autocomplete="off" />
+          </div>
+          <div class="input-group">
+            <label for="url3">
+              <span class="input-number">3</span> Course URL <span class="optional-tag">optional</span>
+            </label>
+            <input type="url" id="url3" placeholder="https://www.udemy.com/course/..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="error-msg" id="errorMsg"></div>
+
+        <!-- Cloudflare Turnstile CAPTCHA -->
+        <div class="captcha-container">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAACi07vbJZzP_aH6Y" data-theme="light"
+            data-callback="onCaptchaSuccess" data-expired-callback="onCaptchaExpired"></div>
+        </div>
+
+        <button class="btn-compare" id="compareBtn" onclick="handleCompare()" disabled>
+          <span class="btn-text">⚔️ Compare Courses</span>
+          <span class="btn-loading" style="display:none;">
+            <span class="spinner"></span> Analyzing courses…
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ───── LOADING OVERLAY ───── -->
+    <section class="loading-section" id="loadingSection" style="display:none;">
+      <div class="loading-card">
+        <div class="loading-animation">
+          <div class="loading-ring"></div>
+          <div class="loading-emoji">🔍</div>
+        </div>
+        <h2>Analyzing Courses…</h2>
+        <p>Fetching course data from Udemy. This usually takes a few seconds.</p>
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+          </div>
+          <p class="progress-text" id="progressText">🌐 Connecting to Udemy API…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── REVEAL WINNER ───── -->
+    <section class="reveal-section" id="revealSection" style="display:none;">
+      <div class="reveal-card">
+        <h2>Analysis Complete!</h2>
+        <p>We've crunched the numbers and compared the course data.</p>
+        <button class="btn-reveal" id="revealBtn">
+          <span class="btn-text">Reveal the Winner &amp; View Results</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ───── RANDOMIZE FALLBACK (rate-limit only) ───── -->
+    <section class="randomize-section" id="randomizeSection" style="display:none;">
+      <div class="reveal-card">
+        <p id="randomizeError" style="color:#e74c3c;font-weight:600;margin-bottom:16px;"></p>
+
+        <div style="border-top:1px solid var(--border);padding-top:16px;margin-bottom:16px;">
+          <p style="color:var(--text-muted);font-size:0.9rem;">Can't compare right now? Let fate decide!</p>
+        </div>
+
+        <div id="slotDisplay" style="display:none;text-align:center;padding:20px;">
+          <div id="slotText" style="font-size:1.4rem;font-weight:700;color:var(--accent);"></div>
+        </div>
+
+        <div id="randomResult" style="display:none;text-align:center;padding:20px;">
+          <div style="font-size:0.75rem;font-weight:700;letter-spacing:2px;color:var(--text-muted);margin-bottom:8px;">
+            RANDOMLY SELECTED</div>
+          <h3 id="randomWinnerName" style="margin-bottom:12px;"></h3>
+          <a href="#" id="randomWinnerLink" target="_blank" rel="noopener" class="btn-reveal"
+            style="display:inline-block;text-decoration:none;">View This Course on Udemy</a>
+        </div>
+
+        <button class="btn-reveal" id="randomizeBtn" onclick="handleRandomize()" style="margin-bottom:12px;">
+          Pick a Random Winner
+        </button>
+
+        <button class="btn-again" onclick="resetApp()"
+          style="background:transparent;border:1px solid var(--border);font-size:0.85rem;padding:10px 20px;">← Try
+          Again</button>
+      </div>
+    </section>
+
+    <!-- ───── RESULTS ───── -->
+    <section class="results-section" id="resultsSection" style="display:none;">
+      <!-- Winner announcement -->
+      <div class="winner-banner" id="winnerBanner">
+        <span class="trophy">🏆</span>
+        <div>
+          <h2 id="winnerTitle">Winner!</h2>
+          <p id="winnerSubtitle">Based on our weighted scoring algorithm</p>
+        </div>
+      </div>
+
+      <!-- Course cards -->
+      <div class="course-cards" id="courseCards"></div>
+
+      <!-- Scoring explanation -->
+      <div class="scoring-info">
+        <h3>How we score</h3>
+        <div class="scoring-grid">
+          <div class="scoring-item"><span class="scoring-weight">35%</span> Rating</div>
+          <div class="scoring-item"><span class="scoring-weight">20%</span> Engagement</div>
+          <div class="scoring-item"><span class="scoring-weight">15%</span> Reach</div>
+          <div class="scoring-item"><span class="scoring-weight">15%</span> Content Depth</div>
+          <div class="scoring-item"><span class="scoring-weight">10%</span> Recency</div>
+          <div class="scoring-item"><span class="scoring-weight">5%</span> Value</div>
+        </div>
+        <a href="/scoring.html"
+          style="display:block;text-align:center;margin-top:28px;color:var(--accent);font-size:0.85rem;font-weight:600;text-decoration:none;">Learn
+          More About Our Scoring Algorithm &rarr;</a>
+      </div>
+
+      <!-- Try again -->
+      <button class="btn-again" onclick="resetApp()">← Compare More Courses</button>
+    </section>
+  </main>
+
+  <!-- ───── FOOTER ───── -->
+  <footer class="footer">
+    <div class="container">
+      <nav aria-label="Footer navigation" style="margin-bottom:12px;">
+        <a href="/" style="color:var(--text-muted);text-decoration:none;margin-right:20px;">Home</a>
+        <a href="/scoring.html" style="color:var(--text-muted);text-decoration:none;">How We Score</a>
+      </nav>
+      <p>Built for learners who deserve the best. Not affiliated with Udemy.</p>
+      <p style="font-size:0.7rem;opacity:0.5;margin-top:8px;">&copy; 2026 Udemy Course Reviewer. All data sourced from
+        Udemy.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

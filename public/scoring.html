@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>How We Score Udemy Courses | Scoring Algorithm - Udemy Course Reviewer</title>
+    <meta name="description"
+        content="Our transparent scoring algorithm analyzes 6 dimensions: Rating (35%), Engagement (20%), Market Reach (15%), Content Depth (15%), Recency (10%), and Value (5%) to find the best Udemy course." />
+    <meta name="keywords"
+        content="udemy course scoring, course rating algorithm, how to compare udemy courses, course evaluation criteria, best udemy course criteria, udemy scoring system, udemy course quality metrics, udemy engagement score, udemy rating formula, how udemy courses are rated, course comparison algorithm, online course scoring, udemy course analysis, udemy weighted score, udemy review analysis, student engagement metric, course content depth, udemy recency score, udemy value score, how to evaluate online courses, udemy course ranking, course quality checker" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://udemy-course-reviewer.onrender.com/scoring.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How We Score Udemy Courses | Transparent Scoring Algorithm" />
+    <meta property="og:description"
+        content="6-dimension scoring: Rating, Engagement, Reach, Content, Recency, and Value to crown the best Udemy course." />
+    <meta property="og:url" content="https://udemy-course-reviewer.onrender.com/scoring.html" />
+    <meta property="og:site_name" content="Udemy Course Reviewer" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="How We Score Udemy Courses" />
+    <meta name="twitter:description"
+        content="6-dimension scoring: Rating, Engagement, Reach, Content, Recency, Value." />
+
+    <meta name="theme-color" content="#a855f7" />
+
+    <!-- Structured Data (JSON-LD) - FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does Udemy Course Reviewer score courses?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We use a 6-dimension weighted algorithm: Rating Quality (35%), Student Engagement (20%), Market Reach (15%), Content Depth (15%), Update Recency (10%), and Value Efficiency (5%)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does the course data come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All course data is fetched in real-time from Udemy's platform. Ratings, student counts, lecture counts, pricing, and update dates are all live data."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Fonts & Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* ─── Scoring Page Styles ──────────────────────────────────── */
+        .scoring-page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        .scoring-page .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 32px;
+            transition: opacity 0.2s;
+        }
+
+        .scoring-page .back-link:hover {
+            opacity: 0.7;
+        }
+
+        .scoring-page h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+
+        .scoring-page .page-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .dimension-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 28px 28px 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .dimension-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+        }
+
+        .dim-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .dim-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dim-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .dim-title h3 {
+            font-size: 1.15rem;
+            margin: 0;
+        }
+
+        .dim-weight {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+
+        .dim-desc {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .dim-desc strong {
+            color: var(--text);
+        }
+
+        .dim-formula {
+            margin-top: 14px;
+            padding: 10px 16px;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        /* Weight visualization bar */
+        .weight-bar-container {
+            display: flex;
+            height: 14px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+        }
+
+        .weight-segment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: #fff;
+            transition: flex-grow 0.6s;
+        }
+
+        .total-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .total-section h2 {
+            margin-bottom: 12px;
+        }
+
+        .total-formula {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: var(--accent);
+            background: var(--bg);
+            padding: 14px 20px;
+            border-radius: var(--radius-sm);
+            display: inline-block;
+            margin: 12px 0;
+            border: 1px solid var(--border);
+        }
+
+        .total-section p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            max-width: 600px;
+            margin: 12px 0 0;
+            line-height: 1.6;
+        }
+
+        .data-source {
+            margin-top: 40px;
+            padding: 20px 24px;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.06), rgba(59, 130, 246, 0.06));
+            border: 1px solid rgba(168, 85, 247, 0.15);
+            border-radius: var(--radius-md);
+            text-align: left;
+        }
+
+        .data-source h3 {
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .data-source p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin: 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ───── HERO ───── -->
+    <header class="hero" style="padding-bottom: 20px;">
+        <div class="container">
+            <h1>Udemy Course<br /><span class="highlight">Reviewer</span></h1>
+        </div>
+    </header>
+
+    <div class="scoring-page">
+        <a href="/" class="back-link">&larr; Back to Home</a>
+
+        <h1>How We Score Courses</h1>
+        <p class="page-subtitle">
+            Our algorithm evaluates each course across <strong>6 independent dimensions</strong>,
+            combining absolute quality metrics with relative comparison signals.
+            Every dimension uses non-linear scaling to ensure meaningful differentiation
+            between courses that are close in quality.
+        </p>
+
+        <!-- Weight visualization -->
+        <div class="weight-bar-container">
+            <div class="weight-segment" style="flex-grow:35;background:#a855f7;">35%</div>
+            <div class="weight-segment" style="flex-grow:20;background:#3b82f6;">20%</div>
+            <div class="weight-segment" style="flex-grow:15;background:#10b981;">15%</div>
+            <div class="weight-segment" style="flex-grow:15;background:#f59e0b;">15%</div>
+            <div class="weight-segment" style="flex-grow:10;background:#ef4444;">10%</div>
+            <div class="weight-segment" style="flex-grow:5;background:#6366f1;">5%</div>
+        </div>
+
+        <!-- 1. RATING -->
+        <div class="dimension-card">
+            <div class="dim-header">
+                <div class="dim-title">
+                    <div class="dim-icon" style="background:linear-gradient(135deg,#a855f7,#7c3aed);">R</div>
+                    <h3>Rating Quality</h3>
+                </div>
+                <span class="dim-weight">35%</span>
+            </div>
+            <p class="dim-desc">
+                The single strongest signal of course quality. We use a <strong>non-linear scale</strong>
+                that amplifies differences at the top, because the gap between a 4.7 and 4.5 rated course
+                is far more meaningful than 3.7 vs 3.5. A 4.5+ rating maps to 80-100 points,
+                while anything below 3.5 drops sharply.
+            </p>
+            <div class="dim-formula">
+                4.5+ → 80-100 pts &nbsp;|&nbsp; 4.0-4.5 → 60-80 pts &nbsp;|&nbsp; 3.5-4.0 → 35-60 pts &nbsp;|&nbsp;
+                &lt;3.5 → 0-35 pts
+            </div>
+        </div>
+
+        <!-- 2. ENGAGEMENT -->
+        <div class="dimension-card">
+            <div class="dim-header">
+                <div class="dim-title">
+                    <div class="dim-icon" style="background:linear-gradient(135deg,#3b82f6,#2563eb);">E</div>
+                    <h3>Student Engagement Intensity</h3>
+                </div>
+                <span class="dim-weight">20%</span>
+            </div>
+            <p class="dim-desc">
+                Measures how strongly students feel about a course by analyzing the
+                <strong>ratio of reviews to total enrollments</strong>.
+                A course where 5% of students take the time to leave a rating has a far stronger emotional impact
+                than one where only 0.1% bother. This captures genuine student sentiment,
+                high engagement means the course evoked strong enough reactions for students to
+                actively share their experience.
+            </p>
+            <div class="dim-formula">
+                5%+ engagement → 100 pts &nbsp;|&nbsp; 2% → ~70 pts &nbsp;|&nbsp; 1% → ~50 pts &nbsp;|&nbsp; 0.1% → ~20
+                pts
+            </div>
+        </div>
+
+        <!-- 3. REACH -->
+        <div class="dimension-card">
+            <div class="dim-header">
+                <div class="dim-title">
+                    <div class="dim-icon" style="background:linear-gradient(135deg,#10b981,#059669);">S</div>
+                    <h3>Market Reach</h3>
+                </div>
+                <span class="dim-weight">15%</span>
+            </div>
+            <p class="dim-desc">
+                Total student enrollments, normalized on a <strong>logarithmic scale</strong>.
+                This prevents mega-courses (1M+ students) from completely dominating smaller but excellent courses.
+                A course with 100K students scores proportionally close to one with 500K,
+                because both have proven market validation. Relative to the courses being compared.
+            </p>
+            <div class="dim-formula">
+                log₁₀(students + 1) / log₁₀(max_students + 1) × 100
+            </div>
+        </div>
+
+        <!-- 4. CONTENT -->
+        <div class="dimension-card">
+            <div class="dim-header">
+                <div class="dim-title">
+                    <div class="dim-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706);">C</div>
+                    <h3>Content Depth</h3>
+                </div>
+                <span class="dim-weight">15%</span>
+            </div>
+            <p class="dim-desc">
+                Evaluates the volume of course material using <strong>square-root scaling</strong>
+                (diminishing returns). A 200-lecture course isn't necessarily twice as good as a 100-lecture one,
+                quality matters more than quantity. This ensures content-rich courses are rewarded
+                without penalizing concise, focused courses too heavily.
+            </p>
+            <div class="dim-formula">
+                √(lectures) / √(max_lectures) × 100
+            </div>
+        </div>
+
+        <!-- 5. RECENCY -->
+        <div class="dimension-card">
+            <div class="dim-header">
+                <div class="dim-title">
+                    <div class="dim-icon" style="background:linear-gradient(135deg,#ef4444,#dc2626);">U</div>
+                    <h3>Update Recency</h3>
+                </div>
+                <span class="dim-weight">10%</span>
+            </div>
+            <p class="dim-desc">
+                How recently the course was last updated. Technology moves fast. A course updated
+                last month is likely more relevant than one untouched for 2 years. We use a
+                <strong>gentle decay curve</strong> (2 points per month), with a floor of 20 points,
+                so timeless courses aren't unfairly crushed.
+            </p>
+            <div class="dim-formula">
+                max(20, 100 − months_since_update × 2)
+            </div>
+        </div>
+
+        <!-- 6. VALUE -->
+        <div class="dimension-card">
+            <div class="dim-header">
+                <div class="dim-title">
+                    <div class="dim-icon" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">V</div>
+                    <h3>Value Efficiency</h3>
+                </div>
+                <span class="dim-weight">5%</span>
+            </div>
+            <p class="dim-desc">
+                A lightweight signal that measures <strong>price per lecture</strong>, rewarding courses
+                that deliver more content for less money. Free courses automatically receive the maximum score.
+                This carries only 5% weight to avoid over-penalizing premium courses that justify higher pricing
+                through instructor expertise and production quality.
+            </p>
+            <div class="dim-formula">
+                Free → 100 pts &nbsp;|&nbsp; price_per_lecture × 0.7, clamped to [20, 100]
+            </div>
+        </div>
+
+        <!-- TOTAL -->
+        <div class="total-section">
+            <h2>Final Score</h2>
+            <div class="total-formula">
+                Score = R×0.35 + E×0.20 + S×0.15 + C×0.15 + U×0.10 + V×0.05
+            </div>
+            <p>
+                Each dimension produces a score from 0–100. The weighted total gives the final score,
+                and the course with the highest total is crowned the winner.
+            </p>
+        </div>
+
+        <!-- DATA SOURCE -->
+        <div class="data-source">
+            <h3>Where does the data come from?</h3>
+            <p>
+                All course data is fetched in real-time from Udemy's platform via their public API.
+                Ratings, student counts, lecture counts, pricing, and update dates are all live data,
+                never cached, never estimated. What you see is what Udemy shows.
+            </p>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://udemy-course-reviewer.onrender.com/sitemap.xml
