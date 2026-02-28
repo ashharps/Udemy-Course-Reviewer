@@ -138,12 +138,12 @@ async function handleCompare() {
       return (b.score || 0) - (a.score || 0);
     });
 
-    // Check if enough courses were successfully fetched
+    // If ANY course failed, don't proceed to results
     const successCount = data.courses.filter(c => c.scraped).length;
     const failedCourses = data.courses.filter(c => !c.scraped);
     const hasRateLimitError = failedCourses.some(c => c.errorType === 'rate_limited');
 
-    if (successCount < 2) {
+    if (failedCourses.length > 0) {
       stopProgress();
 
       if (hasRateLimitError) {
@@ -161,9 +161,7 @@ async function handleCompare() {
         setTimeout(() => {
           loadingSection.style.display = 'none';
           inputSection.style.display = 'block';
-          errorMsg.innerHTML = successCount === 0
-            ? `<strong>Could not fetch any courses:</strong><br>${failedMsgs}`
-            : `<strong>Need at least 2 valid courses to compare:</strong><br>${failedMsgs}`;
+          errorMsg.innerHTML = `<strong>Could not fetch all courses:</strong><br>${failedMsgs}`;
         }, 600);
       }
       return;
